@@ -51,7 +51,7 @@
       "url": "https://github.com/platforma-open/xsv-import",
       "support": "mailto:support@milaboratories.com",
       "longDescription": "file:../docs/description.md",
-      "changelog": "file:../CHANGELOG.md",
+      "changelog": "file:CHANGELOG.md",
       "tags": [
         "tutorial"
       ],
