@@ -1,0 +1,14 @@
+test := import("@platforma-sdk/workflow-tengo:test")
+resources := import(":resources")
+
+upload := func(bytes) {
+	return "upload://upload/%7B%22sizeBytes%22%3A%22" + string(bytes) + "%22%7D"
+}
+
+TestConverterMemory := func() {
+	test.isTrue(is_undefined(resources.pfconvMem("index://index/file")))
+	// The first integer file size whose 20x request exceeds 512 MiB.
+	test.isTrue(is_undefined(resources.pfconvMem(upload(26843545))))
+	test.isEqual(536870920, resources.pfconvMem(upload(26843546)))
+	test.isEqual(40000000000, resources.pfconvMem(upload(2000000000)))
+}
