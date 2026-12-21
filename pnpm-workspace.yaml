@@ -7,12 +7,12 @@ packages:
   - workflow
 
 catalog:
-  "@platforma-sdk/model": 1.98.6
-  "@platforma-sdk/ui-vue": 1.98.6
-  "@platforma-sdk/workflow-tengo": 7.5.1
-  "@platforma-sdk/block-tools": 2.24.6
-  "@platforma-sdk/test": 1.98.7
-  "@platforma-sdk/tengo-builder": 4.1.39
+  "@platforma-sdk/model": 1.98.9
+  "@platforma-sdk/ui-vue": 1.98.9
+  "@platforma-sdk/workflow-tengo": 7.7.1
+  "@platforma-sdk/block-tools": 2.24.8
+  "@platforma-sdk/test": 1.98.12
+  "@platforma-sdk/tengo-builder": 4.1.41
   "@platforma-sdk/package-builder": 3.18.2
   "@milaboratories/ts-builder": 1.9.1
   "@milaboratories/ts-configs": 1.4.1

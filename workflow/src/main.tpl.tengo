@@ -1,3 +1,4 @@
+units := import("@platforma-sdk/workflow-tengo:units")
 wf := import("@platforma-sdk/workflow-tengo:workflow")
 file := import("@platforma-sdk/workflow-tengo:file")
 xsv := import("@platforma-sdk/workflow-tengo:pframes.xsv")
@@ -124,7 +125,7 @@ dedupeForGroup := func(inputFile, fileExt, spec, group) {
 	}
 
 	// 2x measured need per GiB of input file
-	ptWf := pt.workflow().memSlope(13)
+	ptWf := pt.workflow().memSlope(13).memIntercept(4 * units.GiB)
 	df := ptWf.frame(inputFile, {
 		xsvType: fileExt,
 		inferSchema: false,
