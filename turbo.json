@@ -35,6 +35,7 @@
     },
     "test": {
       "dependsOn": ["build", "check"],
+      "env": ["XSV_TEST_LIBRARY", "XSV_TEST_BACKEND_LOG"],
       "passThroughEnv": ["PL_ADDRESS", "PL_TEST_PASSWORD", "PL_TEST_USER", "PL_TEST_PROXY", "DEBUG"]
     },
     "mark-stable": {
