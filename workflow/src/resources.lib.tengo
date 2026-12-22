@@ -29,4 +29,21 @@ pfconvMem := func(sizeBytes) {
 	return mem
 }
 
-export { uploadSize: uploadSize, pfconvMem: pfconvMem }
+converterOptions := func(args, hasBlobSize, getBlobSize) {
+	// Older backends cannot determine input size.
+	// Use the upload size or leave indexed files at the platform default.
+	size := hasBlobSize ? getBlobSize(args.file.id) : args.uploadSize
+	opts := { splitDataAndSpec: true }
+	mem := pfconvMem(size)
+	if !is_undefined(mem) {
+		opts.mem = mem
+	}
+	return opts
+}
+
+sizeDedupe := func(wf) {
+	wf.memSlope(13)
+	wf.memIntercept(4 * units.GiB)
+}
+
+export { uploadSize: uploadSize, converterOptions: converterOptions, sizeDedupe: sizeDedupe }
