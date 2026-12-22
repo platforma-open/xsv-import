@@ -123,6 +123,8 @@ self.defineOutputs("filePFrame", "outputPf")
 self.body(func(args) {
 	nAxes := len(args.spec.axes)
 	importOps := { splitDataAndSpec: true }
+	// Older backends cannot determine input size.
+	// Use the upload size or leave indexed files at the platform default.
 	sizeBytes := feats.hasBlobSize ? ll.getBlobSize(args.file.id) : args.uploadSize
 	mem := resources.pfconvMem(sizeBytes)
 	if !is_undefined(mem) {

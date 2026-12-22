@@ -11,6 +11,8 @@ wf.body(func(args) {
 	fileUploader := file.importFile(args.fileHandle)
 	// Expose the uploader immediately. Only the converter waits for the blob and its byte count.
 	inputs := { file: fileUploader.file, fileExt: args.fileExt, spec: args.spec }
+	// Older backends cannot determine input size.
+	// Pass the upload handle's byte count when available.
 	if !feats.hasBlobSize {
 		inputs.uploadSize = resources.uploadSize(args.fileHandle)
 	}
