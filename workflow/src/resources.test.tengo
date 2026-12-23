@@ -1,0 +1,32 @@
+test := import("@platforma-sdk/workflow-tengo:test")
+resources := import(":resources")
+
+pt := import("@platforma-sdk/workflow-tengo:pt")
+units := import("@platforma-sdk/workflow-tengo:units")
+
+TestConverterMemory := func() {
+	options := resources.converterOptions
+	// The first integer file size whose 20x request exceeds 512 MiB.
+	test.isTrue(is_undefined(options(26843545).mem))
+	test.isEqual(536870920, options(26843546).mem)
+	test.isEqual(80000000000, options(4000000000).mem)
+	test.isTrue(options(0).splitDataAndSpec)
+}
+
+TestDedupeMemory := func() {
+	wf := pt.workflow()
+	slope := wf.memSlope
+	intercept := wf.memIntercept
+	calls := {}
+	wf.memSlope = func(n) { calls.slope = n; return slope(n) }
+	wf.memIntercept = func(n) { calls.intercept = n; return intercept(n) }
+	resources.sizeDedupe(wf)
+	test.isEqual({ slope: 13, intercept: 4 * units.GiB }, calls)
+}
+
+TestHandleSizes := func() {
+	index := "index://index/%7B%22path%22%3A%22file%22%7D"
+	upload := "upload://upload/%7B%22sizeBytes%22%3A%222000000000%22%7D"
+	test.isTrue(is_undefined(resources.converterOptions(resources.uploadSize(index)).mem))
+	test.isEqual(40000000000, resources.converterOptions(resources.uploadSize(upload)).mem)
+}

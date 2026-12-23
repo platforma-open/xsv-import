@@ -1,0 +1,8 @@
+self := import("@platforma-sdk/workflow-tengo:tpl")
+ll := import("@platforma-sdk/workflow-tengo:ll")
+table := import(":table")
+
+self.defineOutputs("filePFrame", "outputPf")
+self.body(func(args) {
+	return table.build(args, ll.getBlobSize(args.file.id))
+})
