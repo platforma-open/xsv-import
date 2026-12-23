@@ -5,25 +5,25 @@ render := import("@platforma-sdk/workflow-tengo:render")
 feats := import("@platforma-sdk/workflow-tengo:feats")
 resources := import(":resources")
 
+table := import(":table")
+
 importTable := assets.importTemplate(":import-table")
 
 wf.body(func(args) {
 	fileUploader := file.importFile(args.fileHandle)
-	// Expose the uploader immediately. Only the converter waits for the blob and its byte count.
 	inputs := { file: fileUploader.file, fileExt: args.fileExt, spec: args.spec }
-	// Older backends cannot determine input size.
-	// Pass the upload handle's byte count when available.
-	if !feats.hasBlobSize {
-		inputs.uploadSize = resources.uploadSize(args.fileHandle)
+	// Upload handles already carry the size. Publish specs while the data uploads.
+	size := resources.uploadSize(args.fileHandle)
+	result := undefined
+	if is_undefined(size) && feats.hasBlobSize {
+		// Only indexed files need to resolve the blob to determine its size.
+		run := render.create(importTable, inputs)
+		result = { filePFrame: run.output("filePFrame"), outputPf: run.output("outputPf") }
+	} else {
+		result = table.build(inputs, size)
 	}
-	table := render.create(importTable, inputs)
 	return {
-		outputs: {
-			fileUploader: fileUploader.handle,
-			filePFrame: table.output("filePFrame")
-		},
-		exports: {
-			outputPf: table.output("outputPf")
-		}
+		outputs: { fileUploader: fileUploader.handle, filePFrame: result.filePFrame },
+		exports: { outputPf: result.outputPf }
 	}
 })

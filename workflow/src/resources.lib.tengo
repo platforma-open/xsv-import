@@ -9,7 +9,7 @@ json := import("json")
 PFCONV_MEM_PER_BYTE := 20
 PFCONV_MEM_DEFAULT := 512 * units.MiB
 
-// Legacy backends can only size uploads. Index handles have no byte count.
+// Index handles have no byte count.
 uploadSize := func(fileHandle) {
 	url := ll.parseUrl(fileHandle)
 	if url.Scheme == "upload" {
@@ -29,10 +29,7 @@ pfconvMem := func(sizeBytes) {
 	return mem
 }
 
-converterOptions := func(args, hasBlobSize, getBlobSize) {
-	// Older backends cannot determine input size.
-	// Use the upload size or leave indexed files at the platform default.
-	size := hasBlobSize ? getBlobSize(args.file.id) : args.uploadSize
+converterOptions := func(size) {
 	opts := { splitDataAndSpec: true }
 	mem := pfconvMem(size)
 	if !is_undefined(mem) {
